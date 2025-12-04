@@ -1,1 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Infinite Journey Restaurant & Lounge | Najafgarh, Delhi</title>
+  <meta name="description" content="Infinite Journey Restaurant & Lounge – fusion food, drinks and a vibrant lounge experience at Najafgarh, Delhi. Book your table, view menu and enjoy great vibes." />
+
+  <style>
+    :root {
+      --primary: #c59d5f;
+      --primary-dark: #a87f3f;
+      --bg-dark: #0b0c10;
+      --bg-darker: #050609;
+      --bg-light: #f7f7f7;
+      --text-light: #fdfdfd;
+      --text-muted: #b5b5b5;
+      --accent-red: #f05454;
+      --max-width: 1200px;
+      --radius-lg: 16px;
+      --transition: 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #050609 0%, #141620 50%, #0b0c10 100%);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout helpers */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 6, 9, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 0%, #ffe6b3, #c59d5f 40%, #2b2116 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1b1208;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .logo-text span:first-child {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .logo-text span:last-child {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 500;
+      font-size: 0.75rem;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent-red));
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent-red));
+      color: #0f0f10;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--text-light);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Mobile Nav */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-light);
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text-light);
+      margin: 4px 0;
+      transition: var(--transition);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 72px;
+      background: radial-gradient(circle at top, rgba(197,157,95,0.28) 0, transparent 55%),
+                  radial-gradient(circle at bottom, rgba(240,84,84,0.2) 0, transparent 55%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #ffeac2, #ffd089, #ffb35a);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta span::before {
+      content: "•";
+      color: var(--primary);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(197,157,95,0.18), rgba(6, 9, 16, 0.98));
+      border-radius: 26px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -80%;
+      background:
+              radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.08), transparent 55%),
+              radial-gradient(circle at 80% 80%, rgba(197, 157, 95, 0.12), transparent 50%);
+      opacity: 0.6;
+      z-index: -1;
+    }
+
+    .hero-card-tag {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+    }
+
+    .hero-card-main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-card-main h3 {
+      font-size: 1.1rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 6px 0 10px;
+      font-size: 0.75rem;
+    }
+
+    .hero-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .hero-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hero-mini {
+      background: rgba(0,0,0,0.45);
+      border-radius: 14px;
+      padding: 8px;
+      font-size: 0.7rem;
+    }
+
+    .hero-mini strong {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    /* About */
+    .about {
+      background: radial-gradient(circle at top, rgba(197,157,95,0.18), rgba(10,12,20,1));
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .about-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px 18px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .about-list li {
+      list-style: none;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .about-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent-red));
+    }
+
+    .about-card {
+      border-radius: 24px;
+      padding: 20px;
+      background: radial-gradient(circle at top left, rgba(197,157,95,0.25), rgba(5,5,10,0.95));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.75);
+    }
+
+    .about-card h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 6px;
+      color: #ffe7c0;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .about-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .about-stat span:first-child {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #ffe7c0;
+    }
+
+    /* Features / Highlights */
+    .features {
+      background: radial-gradient(circle, rgba(6,10,20,1), rgba(6,6,10,1));
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 20px;
+    }
+
+    .feature {
+      background: rgba(0,0,0,0.4);
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.85rem;
+    }
+
+    .feature h3 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #ffeac2;
+    }
+
+    /* Gallery */
+    .gallery {
+      background: radial-gradient(circle at top, rgba(240,84,84,0.18), rgba(7,7,12,1));
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 14px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65), transparent 55%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #f0e2c6;
+    }
+
+    /* Menu preview */
+    .menu {
+      background: radial-gradient(circle at center, rgba(197,157,95,0.16), rgba(10,10,15,1));
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .menu-card {
+      background: rgba(0,0,0,0.4);
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9rem;
+    }
+
+    .menu-card h3 {
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .menu-card p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 2px;
+    }
+
+    .menu-card .price {
+      margin-top: 6px;
+      font-weight: 600;
+      color: #ffd48d;
+    }
+
+    .menu-footer {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: radial-gradient(circle at top, rgba(197,157,95,0.16), rgba(7,8,12,1));
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .testimonial {
+      background: rgba(0,0,0,0.45);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.85rem;
+    }
+
+    .testimonial-stars {
+      color: #ffd86b;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+    }
+
+    .testimonial-name {
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Reservation / Contact */
+    .contact {
+      background: radial-gradient(circle at center, rgba(240,84,84,0.18), rgba(6,6,10,1));
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    .contact-form {
+      background: rgba(0,0,0,0.5);
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .contact-form h3 {
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(0,0,0,0.6);
+      color: var(--text-light);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #666b75;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+    }
+
+    .contact-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-line {
+      margin-bottom: 10px;
+      color: var(--text-muted);
+    }
+
+    .contact-line strong {
+      color: #ffeac2;
+    }
+
+    .contact-map {
+      margin-top: 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #000;
+    }
+
+    .contact-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 18px 0 26px;
+      background: var(--bg-darker);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 72px;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .about-card {
+        margin-top: 10px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+
+      .testimonial-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        position: absolute;
+        inset: 56px 16px auto 16px;
+        background: rgba(5,5,10,0.98);
+        border-radius: 16px;
+        padding: 12px 14px;
+        flex-direction: column;
+        gap: 10px;
+        border: 1px solid rgba(255,255,255,0.08);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .feature-grid,
+      .gallery-grid,
+      .menu-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">
+      <div class="logo-mark">IJ</div>
+      <div class="logo-text">
+        <span>Infinite Journey</span>
+        <span>Restaurant & Lounge</span>
+      </div>
+    </div>
+
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Book a Table
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Najafgarh · Delhi</div>
+        <h1>
+          Welcome to <span>Infinite Journey</span><br />
+          Restaurant & Lounge
+        </h1>
+        <p>
+          A vibrant destination for fusion food, drinks and unforgettable vibes at Main Chhawla Stand,
+          beside Netra Jyoti Hospital, Najafgarh. Perfect for dinners, hangouts and celebrations.
+        </p>
+
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            Book a Table
+          </button>
+          <a href="#menu" class="btn btn-outline">View Menu</a>
+        </div>
+
+        <div class="hero-meta">
+          <span>Fusion food · Lounge ambience</span>
+          <span>Dine-in · Takeaway</span>
+          <span>Card & NFC payments</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Highlights">
+        <span class="hero-card-tag">Tonight at Infinite Journey</span>
+        <div class="hero-card-main">
+          <h3>Good Food. Great Music. Better Company.</h3>
+          <p>
+            Settle into a cosy lounge setting with handcrafted small plates, main courses and drinks.
+            Designed for group dinners, date nights and weekend chill scenes.
+          </p>
+
+          <div class="hero-badges">
+            <span class="hero-badge">Signature Fusion Dishes</span>
+            <span class="hero-badge">Warm, Modern Interiors</span>
+            <span class="hero-badge">Easy Parking Access</span>
+          </div>
+
+          <div class="hero-mini-grid">
+            <div class="hero-mini">
+              <strong>Hours</strong>
+              11:00 AM – 8:00 PM*<br />
+              (Confirm for weekends)
+            </div>
+            <div class="hero-mini">
+              <strong>Location</strong>
+              Main Chhawla Stand 43,<br />
+              Beside Netra Jyoti Hospital, Najafgarh.
+            </div>
+            <div class="hero-mini">
+              <strong>Book</strong>
+              Call / WhatsApp to reserve<br />
+              your table for today.
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-text">
+        <div class="section-title" style="text-align:left;">
+          <h2>About Infinite Journey</h2>
+          <p>A destination where every visit feels like a new chapter.</p>
+        </div>
+        <p>
+          Infinite Journey Restaurant & Lounge is crafted as a cosy yet stylish escape in the
+          heart of Najafgarh. Whether you’re meeting friends, planning a family dinner or
+          looking for a chill hangout space, we offer a perfect blend of taste, music and ambience.
+        </p>
+        <p>
+          From starters and main-course favourites to mood-lifting beverages, every plate and
+          every corner is set up to make your time memorable.
+        </p>
+
+        <ul class="about-list">
+          <li>Comfortable lounge seating & warm lighting</li>
+          <li>Carefully curated multi-cuisine menu</li>
+          <li>Ideal for small celebrations & get-togethers</li>
+          <li>Easy access from main road with nearby parking</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>Dine · Lounge · Unwind</h3>
+        <p>
+          Reserve your corner, order your favourites and let the evening take its own journey.
+          Our team is here to serve you with quick service and a welcoming smile.
+        </p>
+        <div class="about-stats">
+          <div class="about-stat">
+            <span>Fusion</span>
+            <span>Indian · Continental touches for every taste.</span>
+          </div>
+          <div class="about-stat">
+            <span>Groups</span>
+            <span>Great for birthdays, farewells and office get-togethers.</span>
+          </div>
+          <div class="about-stat">
+            <span>Comfort</span>
+            <span>Cool interiors, comfortable seating and relaxed vibe.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features / Highlights -->
+  <section class="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>What We Offer</h2>
+        <p>Not just a meal – a complete lounge experience.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>Fusion Menu</h3>
+          <p>Starters, mains and small plates combining classic and modern flavours.</p>
+        </div>
+        <div class="feature">
+          <h3>Lounge Vibes</h3>
+          <p>Relaxed interiors with music that complements conversation, not overpowers it.</p>
+        </div>
+        <div class="feature">
+          <h3>Dine-in & Takeaway</h3>
+          <p>Enjoy your favourites at the lounge or pack them for home.</p>
+        </div>
+        <div class="feature">
+          <h3>Easy Payments</h3>
+          <p>Pay via card, UPI or contactless methods for a smooth checkout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2>Inside Infinite Journey</h2>
+        <p>A quick look at our ambience & plates.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <!-- Replace src with real photos -->
+          <img src="https://via.placeholder.com/600x600?text=Lounge+Seating" alt="Lounge seating at Infinite Journey" />
+          <div class="gallery-caption">Lounge Seating</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/600x600?text=Restaurant+Interior" alt="Restaurant interior" />
+          <div class="gallery-caption">Warm Interiors</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/600x600?text=Signature+Dishes" alt="Signature dishes" />
+          <div class="gallery-caption">Signature Plates</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://via.placeholder.com/600x600?text=Friends+Night+Out" alt="Group dining" />
+          <div class="gallery-caption">Group Evenings</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu preview -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="section-title">
+        <h2>Menu Highlights</h2>
+        <p>A small taste of what you’ll find on the menu.</p>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-card">
+          <h3>Signature Starters</h3>
+          <p>Perfect small plates to share – think loaded fries, tikkas and fusion bites.</p>
+          <div class="price">From ₹•••</div>
+        </div>
+        <div class="menu-card">
+          <h3>Main Course Favourites</h3>
+          <p>Comfort classics and modern twists designed to pair with great conversation.</p>
+          <div class="price">From ₹•••</div>
+        </div>
+        <div class="menu-card">
+          <h3>Beverages & Coolers</h3>
+          <p>Refreshing beverages to keep the evening easy and enjoyable.</p>
+          <div class="price">From ₹•••</div>
+        </div>
+      </div>
+
+      <div class="menu-footer">
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:10px;">
+          Ask our team for the full, updated menu and current offers.
+        </p>
+        <button class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          Get Full Menu on WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="reviews">
+    <div class="container">
+      <div class="section-title">
+        <h2>Guest Experiences</h2>
+        <p>What people say after their journey with us.</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>
+            “Great place to chill with friends. Food was delicious and service was quick.
+            Loved the overall vibe.”
+          </p>
+          <div class="testimonial-name">– Guest Review</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>
+            “Cozy ambience and tasty dishes. Perfect for small celebrations and casual evenings out.”
+          </p>
+          <div class="testimonial-name">– Guest Review</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>
+            “Loved the interiors and the way the staff took care of our group. Would definitely visit again.”
+          </p>
+          <div class="testimonial-name">– Guest Review</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Reservation -->
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-form">
+        <h3>Reserve Your Table</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:14px;">
+          Share your details and preferred time. Our team will confirm your reservation shortly.
+        </p>
+
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Mobile</label>
+              <input id="phone" type="tel" placeholder="WhatsApp number" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input id="date" type="date" />
+            </div>
+            <div class="form-group">
+              <label for="time">Time</label>
+              <input id="time" type="time" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="people">No. of Guests</label>
+              <select id="people">
+                <option>2</option>
+                <option>3–4</option>
+                <option>5–8</option>
+                <option>More than 8</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="occasion">Occasion (optional)</label>
+              <input id="occasion" type="text" placeholder="Birthday, family dinner, etc." />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Special Requests</label>
+            <textarea id="message" placeholder="Any seating or food preference?"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">
+            Submit Reservation Request
+          </button>
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <h3>Find Us</h3>
+        <p class="contact-line">
+          <strong>Address:</strong><br />
+          Main Chhawla Stand 43, beside Netra Jyoti Hospital, Najafgarh, Delhi – 110043
+        </p>
+        <p class="contact-line">
+          <strong>Timings:</strong><br />
+          11:00 AM – 8:00 PM (timings can be adjusted as per actual schedule)
+        </p>
+        <p class="contact-line">
+          <strong>Contact:</strong><br />
+          Phone / WhatsApp: +91-XXXXXXXXXX
+        </p>
+
+        <div class="contact-actions">
+          <a href="tel:+91XXXXXXXXXX" class="btn btn-outline">Call Now</a>
+          <a href="#" class="btn btn-primary">Chat on WhatsApp</a>
+        </div>
+
+        <div class="contact-map" aria-label="Google Map location">
+          <!-- Replace with real Google Maps iframe if you want -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.2850616246065!2d77.0!3d28.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z"
+            width="100%" height="220" style="border:0;" allowfullscreen=""
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© <span id="year"></span> Infinite Journey Restaurant & Lounge · All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#hero">Back to top</a>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleNav() {
+    const nav = document.getElementById('navLinks');
+    nav.classList.toggle('open');
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
 
